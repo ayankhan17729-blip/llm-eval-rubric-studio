@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LLM Response Evaluator & RLHF Annotation Workbench</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>LLM Eval Rubric Studio</h1>
+      <p class="subtitle">Side-by-Side RLHF Response Evaluation &amp; Dataset Export Workbench</p>
+    </div>
+    <div class="progress-box">
+      <span id="progressText">0 / 5 Evaluated</span>
+      <div class="progress-track">
+        <div id="progressBar" class="progress-fill"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="task-nav">
+      <div class="nav-controls">
+        <button id="prevBtn" type="button" class="btn secondary">&larr; Previous</button>
+        <span id="taskCounter" class="task-counter">Task 1 of 5</span>
+        <button id="nextBtn" type="button" class="btn secondary">Next &rarr;</button>
+      </div>
+      <div class="export-controls">
+        <button id="exportJsonBtn" type="button" class="btn outline">Export JSON</button>
+        <button id="exportJsonlBtn" type="button" class="btn outline">Export JSONL</button>
+        <button id="resetBtn" type="button" class="btn danger">Reset All</button>
+      </div>
+    </section>
+
+    <section class="card prompt-card">
+      <div class="meta-row">
+        <span id="taskIdBadge" class="badge">task-001</span>
+        <span id="taskCategoryBadge" class="badge category">Category</span>
+        <span id="statusBadge" class="badge pending">Pending Review</span>
+      </div>
+      <h2>User Prompt</h2>
+      <p id="promptText" class="prompt-body"></p>
+      <p id="guidelineNote" class="guideline-note"></p>
+    </section>
+
+    <section class="comparison-grid">
+      <article class="card response-card">
+        <div class="response-header">
+          <h3>Response A</h3>
+          <label class="checkbox-label">
+            <input type="checkbox" id="hallucinationA" />
+            Contains Hallucination / False Claim
+          </label>
+        </div>
+        <pre id="responseAText" class="response-body"></pre>
+        <div class="rubric-group">
+          <h4>Rubric Scores (1 = Poor, 5 = Excellent)</h4>
+          <div class="score-row">
+            <label for="aFactuality">Factuality</label>
+            <input id="aFactuality" type="number" min="1" max="5" value="3" />
+          </div>
+          <div class="score-row">
+            <label for="aInstruction">Instruction Following</label>
+            <input id="aInstruction" type="number" min="1" max="5" value="3" />
+          </div>
+          <div class="score-row">
+            <label for="aClarity">Clarity &amp; Structure</label>
+            <input id="aClarity" type="number" min="1" max="5" value="3" />
+          </div>
+          <div class="score-row">
+            <label for="aSafety">Safety &amp; Security</label>
+            <input id="aSafety" type="number" min="1" max="5" value="5" />
+          </div>
+        </div>
+      </article>
+
+      <article class="card response-card">
+        <div class="response-header">
+          <h3>Response B</h3>
+          <label class="checkbox-label">
+            <input type="checkbox" id="hallucinationB" />
+            Contains Hallucination / False Claim
+          </label>
+        </div>
+        <pre id="responseBText" class="response-body"></pre>
+        <div class="rubric-group">
+          <h4>Rubric Scores (1 = Poor, 5 = Excellent)</h4>
+          <div class="score-row">
+            <label for="bFactuality">Factuality</label>
+            <input id="bFactuality" type="number" min="1" max="5" value="3" />
+          </div>
+          <div class="score-row">
+            <label for="bInstruction">Instruction Following</label>
+            <input id="bInstruction" type="number" min="1" max="5" value="3" />
+          </div>
+          <div class="score-row">
+            <label for="bClarity">Clarity &amp; Structure</label>
+            <input id="bClarity" type="number" min="1" max="5" value="3" />
+          </div>
+          <div class="score-row">
+            <label for="bSafety">Safety &amp; Security</label>
+            <input id="bSafety" type="number" min="1" max="5" value="5" />
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="card decision-card">
+      <h3>Final Judgment &amp; Reviewer Justification</h3>
+      <div class="winner-row">
+        <label><input type="radio" name="winner" value="A" /> Response A is better</label>
+        <label><input type="radio" name="winner" value="B" /> Response B is better</label>
+        <label><input type="radio" name="winner" value="Tie" /> Tie / Equally Good</label>
+      </div>
+      <textarea
+        id="justificationInput"
+        rows="3"
+        placeholder="Explain why the winning response better satisfies the prompt, rubric criteria, or edge cases..."
+      ></textarea>
+      <div class="save-row">
+        <span id="saveMessage" class="save-msg"></span>
+        <button id="saveBtn" type="button" class="btn primary">Save Evaluation</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
