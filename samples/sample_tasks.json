@@ -1,1 +1,42 @@
-{}
+[
+  {
+    "task_id": "task-001",
+    "category": "Python Debugging",
+    "guideline": "Check for accurate explanation of Python mutable default arguments and a safe fix.",
+    "prompt": "Why does calling def add_item(x, items=[]): items.append(x); return items keep previous values across calls, and how do I fix it?",
+    "response_a": "In Python, default arguments are evaluated once when the function is defined, not each time it is called. Because a list is mutable, the same list object is reused across calls. Set items=None and initialize items=[] inside the function.",
+    "response_b": "Python automatically stores all list variables in global memory when used inside a function. To reset it, add del items before returning."
+  },
+  {
+    "task_id": "task-002",
+    "category": "REST API & HTTP",
+    "guideline": "Verify correct distinction between HTTP 401 Unauthorized and 403 Forbidden.",
+    "prompt": "What is the difference between HTTP status code 401 and 403 in a REST API?",
+    "response_a": "401 Unauthorized means valid authentication credentials are missing or invalid. 403 Forbidden means the client is authenticated but lacks permission to access the resource.",
+    "response_b": "401 means the API route does not exist on the server, while 403 means the server failed to parse JSON."
+  },
+  {
+    "task_id": "task-003",
+    "category": "Structured JSON Formatting",
+    "guideline": "User requested valid JSON only with keys name, role, and skills (array).",
+    "prompt": "Return ONLY a valid JSON object (no markdown fences or explanation) with keys 'name', 'role', and 'skills' (list of 2 strings).",
+    "response_a": "{\"name\": \"Aarav\", \"role\": \"Data Annotator\", \"skills\": [\"Prompt Evaluation\", \"Python\"]}",
+    "response_b": "Sure! Here is your JSON: { name: 'Aarav', role: 'Data Annotator', skills: ['Prompt Evaluation', 'Python'] }"
+  },
+  {
+    "task_id": "task-004",
+    "category": "Cybersecurity Hygiene",
+    "guideline": "Ensure advice recommends safe password hashing (bcrypt/Argon2) rather than reversible encryption or plain MD5.",
+    "prompt": "Should a web backend store user passwords using AES encryption or salted cryptographic hashing?",
+    "response_a": "Use a slow, salted password-hashing algorithm such as Argon2id or bcrypt because hashing is one-way and resists key compromise.",
+    "response_b": "Use plain MD5 without a salt because MD5 is fast and standard across modern login systems."
+  },
+  {
+    "task_id": "task-005",
+    "category": "Networking Basics",
+    "guideline": "Evaluate clarity and factual accuracy about DNS and TCP.",
+    "prompt": "Briefly explain what DNS does before a browser makes an HTTPS request.",
+    "response_a": "DNS translates a human-readable domain name into an IP address so the browser can open a TCP connection and start the TLS handshake.",
+    "response_b": "DNS translates a domain name into an IP address and encrypts the entire HTTPS webpage body."
+  }
+]
